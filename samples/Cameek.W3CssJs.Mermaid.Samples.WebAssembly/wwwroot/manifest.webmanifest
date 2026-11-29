@@ -1,0 +1,14 @@
+{
+  "name": "Cameek Mermaid Samples",
+  "short_name": "Mermaid Samples",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8fa",
+  "theme_color": "#39273c",
+  "icons": [
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

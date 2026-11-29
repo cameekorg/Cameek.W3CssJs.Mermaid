@@ -1,0 +1,22 @@
+@inherits LayoutComponentBase
+
+<a class="skip-link" href="#main">Skip to diagram</a>
+<header class="masthead">
+    <div class="shell masthead-inner">
+        <a class="brand" href="./">Mermaid samples</a>
+        <span>@HostingModel</span>
+    </div>
+</header>
+<div class="shell">
+    <nav aria-label="Diagram examples">
+        <NavLink href="" Match="NavLinkMatch.All">Flowchart</NavLink>
+        <NavLink href="sequence">Sequence</NavLink>
+        <NavLink href="state">State</NavLink>
+    </nav>
+    <main id="main" tabindex="-1">@Body</main>
+</div>
+
+@code {
+    [CascadingParameter(Name = "HostingModel")]
+    public string HostingModel { get; set; } = string.Empty;
+}

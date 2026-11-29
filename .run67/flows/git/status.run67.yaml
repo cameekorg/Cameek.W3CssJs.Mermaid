@@ -11,8 +11,7 @@ metadata:
 target: local
 
 steps:
-  # Resolve the checkout before using repository-relative scripts.
-  - id: detect-repository-root
+  - id: repo
     title: 📍 Locate repository
     run:
       executable: git
@@ -21,8 +20,13 @@ steps:
   - id: show-status
     title: 🌿 Show repository status
     run:
+      executable: git
+      arguments: [status, --short, --branch]
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"
+
+  - id: show-version
+    title: 🏷️ Read package version
+    run:
       executable: bash
-      arguments:
-        - .scripts/project.sh
-        - status
-      workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
+      arguments: [.scripts/read-version.sh]
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"

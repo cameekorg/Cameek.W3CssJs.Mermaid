@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#39273c">
+    <base href="/">
+    <title>Mermaid · Blazor WebAssembly</title>
+    <link rel="preload" id="webassembly">
+    <link href="_content/Cameek.W3CssJs.Mermaid.Samples/samples.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <script type="importmap"></script>
+</head>
+<body>
+    <div id="app"><p role="status">Loading Blazor WebAssembly…</p></div>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });
+        }
+    </script>
+</body>
+</html>

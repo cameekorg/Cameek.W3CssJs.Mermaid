@@ -1,0 +1,26 @@
+apiVersion: run67/v1
+kind: Flow
+
+metadata:
+  name: run-webserver
+  namespace: samples.dotnet
+  title: ▶️ Run WebServer
+  description: Start the WebServer Mermaid sample.
+  tags: [dotnet, samples, webserver]
+
+target: local
+
+steps:
+  - id: repo
+    title: 📍 Locate repository
+    run:
+      executable: git
+      arguments: [rev-parse, --show-toplevel]
+
+  - id: run-webserver
+    title: ▶️ Run WebServer
+    run:
+      interaction: terminal
+      executable: dotnet
+      arguments: [run, --configuration, Release]
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}/samples/Cameek.W3CssJs.Mermaid.Samples.WebServer"

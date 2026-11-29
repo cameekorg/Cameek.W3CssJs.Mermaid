@@ -1,0 +1,26 @@
+apiVersion: run67/v1
+kind: Flow
+
+metadata:
+  name: watch-webserver
+  namespace: samples.dotnet
+  title: 🔄 Run & Watch WebServer
+  description: Start the WebServer Mermaid sample with Hot Reload.
+  tags: [dotnet, samples, webserver]
+
+target: local
+
+steps:
+  - id: repo
+    title: 📍 Locate repository
+    run:
+      executable: git
+      arguments: [rev-parse, --show-toplevel]
+
+  - id: watch-webserver
+    title: 🔄 Run & Watch WebServer
+    run:
+      interaction: terminal
+      executable: dotnet
+      arguments: [watch]
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}/samples/Cameek.W3CssJs.Mermaid.Samples.WebServer"

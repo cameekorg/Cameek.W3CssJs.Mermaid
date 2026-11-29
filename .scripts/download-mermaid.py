@@ -15,7 +15,7 @@ import tempfile
 import urllib.request
 
 VERSION = "11.17.2"
-PROJECT = Path(__file__).resolve().parent.parent
+PROJECT = Path(__file__).resolve().parent.parent / "Cameek.W3CssJs.Mermaid"
 ENTRYPOINTS = ("mermaid.min.js", "mermaid.esm.min.mjs", "mermaid.core.mjs")
 IMPORTS = re.compile(r'''(?:\b(?:from|import)\s*|\bimport\s*\(\s*)["'](\.{1,2}/[^"'\\\s]+)["']''')
 SOURCE_MAP = re.compile(r"(?://[#@]|/\*[#@])\s*sourceMappingURL=([^\s*]+)")

@@ -1,0 +1,41 @@
+@page "/sequence"
+
+<PageTitle>Request sequence · Mermaid samples</PageTitle>
+<h1>Request sequence</h1>
+<p>Trace a request through a browser, API, and cache. Compare the messages exchanged on a cache hit and a cache miss.</p>
+
+<label for="cache-result">Cache result</label>
+<select disabled="@(!RendererInfo.IsInteractive)" id="cache-result" @bind="result">
+    <option value="hit">Cache hit</option>
+    <option value="miss">Cache miss</option>
+</select>
+
+<DiagramPreview Source="@Diagram" Caption="Catalog request" />
+
+@code {
+    private string result = "hit";
+
+    private string Diagram => result == "hit" ? """
+        sequenceDiagram
+            participant B as Browser
+            participant A as API
+            participant C as Cache
+            B->>A: Fetch catalog
+            A->>C: Read catalog
+            C-->>A: Cached items
+            A-->>B: Return items
+        """ : """
+        sequenceDiagram
+            participant B as Browser
+            participant A as API
+            participant C as Cache
+            participant D as Database
+            B->>A: Fetch catalog
+            A->>C: Read catalog
+            C-->>A: No entry
+            A->>D: Query catalog
+            D-->>A: Matching items
+            A->>C: Store items
+            A-->>B: Return items
+        """;
+}

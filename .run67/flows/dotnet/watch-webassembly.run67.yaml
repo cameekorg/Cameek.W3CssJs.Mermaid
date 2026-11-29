@@ -1,0 +1,26 @@
+apiVersion: run67/v1
+kind: Flow
+
+metadata:
+  name: watch-webassembly
+  namespace: samples.dotnet
+  title: 🔄 Run & Watch WebAssembly
+  description: Start the WebAssembly Mermaid sample with Hot Reload.
+  tags: [dotnet, samples, webassembly]
+
+target: local
+
+steps:
+  - id: repo
+    title: 📍 Locate repository
+    run:
+      executable: git
+      arguments: [rev-parse, --show-toplevel]
+
+  - id: watch-webassembly
+    title: 🔄 Run & Watch WebAssembly
+    run:
+      interaction: terminal
+      executable: dotnet
+      arguments: [watch]
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}/samples/Cameek.W3CssJs.Mermaid.Samples.WebAssembly"

@@ -1,0 +1,34 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    color: #302832;
+    background: #faf8fa;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+.shell { max-width: 68rem; margin: auto; padding-inline: clamp(1rem, 5vw, 4rem); }
+.skip-link { position: absolute; left: .75rem; top: -5rem; padding: .6rem; background: white; }
+.skip-link:focus { top: .5rem; }
+:focus-visible { outline: 3px solid #197499; outline-offset: 3px; }
+.masthead { color: #fff; background: #39273c; }
+.masthead-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.5rem; padding-block: 1.2rem; }
+.brand { font-size: 1.15rem; font-weight: 680; text-decoration: none; }
+.masthead-inner span { font-size: .85rem; color: #efe2ed; }
+nav { display: flex; flex-wrap: wrap; gap: 1.3rem; border-bottom: 1px solid #e2d9e0; }
+nav a { padding: .9rem .1rem .75rem; border-bottom: .2rem solid transparent; text-decoration: none; }
+nav a:hover, nav a.active { color: #82345f; }
+nav a.active { border-color: currentColor; font-weight: 650; }
+main { padding-block: clamp(1.75rem, 5vw, 3.25rem); }
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; line-height: 1.12; }
+p { max-width: 65ch; margin: .8rem 0 1.6rem; line-height: 1.6; }
+label { display: block; margin-bottom: .4rem; font-size: .9rem; font-weight: 650; }
+select { max-width: 100%; padding: .5rem .75rem; font: inherit; color: inherit; border: 1px solid #a599a4; border-radius: .4rem; background: #fff; }
+.preview, details { margin: 1.3rem 0 0; border: 1px solid #e0d5df; border-radius: .7rem; background: #fff; }
+figcaption { padding: .8rem 1.1rem; border-bottom: 1px solid #e6dfe5; font-weight: 650; }
+.canvas { overflow: auto; padding: clamp(.75rem, 3vw, 2rem); }
+mermaid-preview { display: grid; min-height: 12rem; align-items: center; justify-items: center; }
+mermaid-preview svg { min-width: min(30rem, 100%); }
+summary { cursor: pointer; padding: .8rem 1.1rem; font-weight: 600; }
+pre { margin: 0; padding: 1rem; overflow-x: auto; background: #f9f5f8; border-radius: 0 0 .7rem .7rem; }

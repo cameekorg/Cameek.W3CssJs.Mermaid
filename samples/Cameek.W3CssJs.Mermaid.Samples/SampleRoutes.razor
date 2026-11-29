@@ -1,0 +1,13 @@
+<CascadingValue Value="@HostingModel" Name="HostingModel" IsFixed="true">
+    <Router AppAssembly="typeof(SampleRoutes).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+        <Found Context="routeData">
+            <RouteView RouteData="routeData" DefaultLayout="typeof(SampleLayout)" />
+            <FocusOnNavigate RouteData="routeData" Selector="h1" />
+        </Found>
+    </Router>
+</CascadingValue>
+
+@code {
+    [Parameter, EditorRequired]
+    public string HostingModel { get; set; } = string.Empty;
+}

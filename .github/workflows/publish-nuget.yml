@@ -32,20 +32,23 @@ jobs:
           fi
 
       - name: ♻️ Restore dependencies
+        working-directory: Cameek.W3CssJs.Mermaid
         run: dotnet restore Cameek.W3CssJs.Mermaid.csproj
 
       - name: 🔨 Build package
+        working-directory: Cameek.W3CssJs.Mermaid
         run: >-
           dotnet build
           --configuration Release
           Cameek.W3CssJs.Mermaid.csproj
 
       - name: 📦 Pack NuGet package
+        working-directory: Cameek.W3CssJs.Mermaid
         run: >-
           dotnet pack
           --configuration Release
           Cameek.W3CssJs.Mermaid.csproj
-          --output ./nuget-packages
+          --output ../nuget-packages
 
       - name: 🔑 Sign in to NuGet.org
         uses: NuGet/login@v1

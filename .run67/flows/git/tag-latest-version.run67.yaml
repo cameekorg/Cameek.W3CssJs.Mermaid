@@ -11,8 +11,7 @@ metadata:
 target: local
 
 steps:
-  # Resolve the checkout before using repository-relative scripts.
-  - id: detect-repository-root
+  - id: repo
     title: 📍 Locate repository
     run:
       executable: git
@@ -25,20 +24,15 @@ steps:
       arguments:
         - .scripts/tag-latest-version.sh
         - --dry-run
-      workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
-
-  - id: show-tag-plan
-    title: 📋 Review tag plan
-    message:
-      text: |
-        ${{ trim(steps.preview-tag.outputs.stdout) }}
-
-        A pushed version tag starts the repository's NuGet publishing workflow.
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"
 
   - id: confirm-tag
-    title: ✅ Confirm release tag
+    title: ✅ Confirm tag
     confirm:
-      message: Create and push the current committed version tag?
+      message: |
+        ${{ trim(steps.preview-tag.outputs.stdout) }}
+
+        Create and push this tag to start publication?
 
   - id: tag-version
     title: 🏷️ Tag current version
@@ -48,4 +42,4 @@ steps:
       arguments:
         - .scripts/tag-latest-version.sh
         - --yes
-      workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"

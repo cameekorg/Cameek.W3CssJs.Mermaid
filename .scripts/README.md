@@ -3,13 +3,13 @@
 ## Unified repository commands
 
 All nine Cameek NuGet repositories share these entrypoints. This repository keeps
-its version in `Cameek.W3CssJs.Mermaid.csproj`; `.scripts/release.conf` selects its actual projects.
+its version in `Cameek.W3CssJs.Mermaid/Cameek.W3CssJs.Mermaid.csproj`; `.scripts/release.conf` selects its actual projects.
 
 ```bash
 .scripts/read-version.sh
 .scripts/increase-version.sh patch --dry-run
 .scripts/increase-version.sh --interactive
-.scripts/increase-version.sh --custom 11.17.2
+.scripts/increase-version.sh --custom 5.4.0 --dry-run
 .scripts/tag-latest-version.sh --dry-run
 .scripts/tag-latest-version.sh
 .scripts/increase-and-tag-version.sh patch --dry-run
@@ -31,6 +31,10 @@ Common local actions:
 ```bash
 .scripts/project.sh restore
 .scripts/project.sh build
+.scripts/project.sh run webserver
+.scripts/project.sh watch webserver
+.scripts/project.sh run webassembly
+.scripts/project.sh watch webassembly
 .scripts/project.sh test
 .scripts/project.sh pack
 .scripts/project.sh clean
@@ -39,16 +43,21 @@ Common local actions:
 .scripts/project.sh --dry-run pack
 ```
 
-Build/test default to Release. Test runs the release-script regression fixtures
-and any configured .NET suite; libraries without a .NET test project say so.
-Pack writes local packages under ignored `artifacts/nuget` and never publishes.
-Run67 delegates packing to its existing tool-package script. Clean runs .NET
-clean for Debug and Release, retaining packages and snapshots. Where configured,
-`.scripts/project.sh run` starts the development host.
+Build, test and run default to Release. Watch uses Debug for Hot Reload.
+`CONFIGURATION` overrides these defaults. With no host argument, run and watch
+start WebServer. Open `http://localhost:5092` for WebServer or
+`http://localhost:5093` for WebAssembly. Press Ctrl+C to stop the host.
+If .NET reports an inotify limit on Linux or WSL, use its polling watcher, for
+example `DOTNET_USE_POLLING_FILE_WATCHER=1 .scripts/project.sh watch webassembly`.
 
-Snapshot archives committed HEAD, recent commit patches and checksums under
-ignored `artifacts/snapshots`; it excludes uncommitted/untracked files and retains
-previous snapshots. Bash, Git and Perl are required (WSL or Git Bash on Windows).
+Test runs the project-command and release-script regression suites. Pack writes
+local packages under ignored `artifacts/nuget`. Clean runs .NET clean for Debug
+and Release, retaining packages and snapshots.
+
+Run67 and the shell shortcut both use `bash .scripts/create-git-snapshot.sh`.
+Pass a positive commit count to include that many commits in the patch. Each run
+writes a new archive of committed HEAD, the patch and their checksums under
+`artifacts/snapshots/`. Bash, Git and Perl are required (WSL or Git Bash on Windows).
 Existing PowerShell tag wrappers, where present, delegate to these same scripts.
 
 [Run67 project actions](../.run67/README.md) provide the same operations through

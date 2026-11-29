@@ -1,0 +1,32 @@
+@page "/"
+
+<PageTitle>Release flowchart · Mermaid samples</PageTitle>
+<h1>Release flowchart</h1>
+<p>Follow a change from review to deployment. Switch the release policy to add or remove the approval gate.</p>
+
+<label for="release-policy">Release policy</label>
+<select disabled="@(!RendererInfo.IsInteractive)" id="release-policy" @bind="policy">
+    <option value="review">Manual approval</option>
+    <option value="automatic">Automatic deployment</option>
+</select>
+
+<DiagramPreview Source="@Diagram" Caption="Deployment pipeline" />
+
+@code {
+    private string policy = "review";
+
+    private string Diagram => policy == "review" ? """
+        flowchart LR
+            change[Change submitted] --> checks[Run checks]
+            checks --> review{Approved?}
+            review -->|Yes| deploy[Deploy]
+            review -->|No| revise[Revise change]
+            revise --> checks
+        """ : """
+        flowchart LR
+            change[Change submitted] --> checks{Checks pass?}
+            checks -->|Yes| deploy[Deploy]
+            checks -->|No| revise[Revise change]
+            revise --> checks
+        """;
+}

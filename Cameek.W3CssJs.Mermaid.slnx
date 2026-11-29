@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Cameek.W3CssJs.Mermaid/Cameek.W3CssJs.Mermaid.csproj" />
+  <Folder Name="/samples/">
+    <Project Path="samples/Cameek.W3CssJs.Mermaid.Samples/Cameek.W3CssJs.Mermaid.Samples.csproj" />
+    <Project Path="samples/Cameek.W3CssJs.Mermaid.Samples.WebAssembly/Cameek.W3CssJs.Mermaid.Samples.WebAssembly.csproj" />
+    <Project Path="samples/Cameek.W3CssJs.Mermaid.Samples.WebServer/Cameek.W3CssJs.Mermaid.Samples.WebServer.csproj" />
+  </Folder>
+</Solution>

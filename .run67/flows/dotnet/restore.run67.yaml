@@ -5,24 +5,21 @@ metadata:
   name: restore
   namespace: maintenance.dotnet
   title: ♻️ Restore dependencies
-  description: Restore dependencies for the configured project or solution.
+  description: Restore the Mermaid solution.
   tags: [dotnet, development, restore]
 
 target: local
 
 steps:
-  # Resolve the checkout before using repository-relative scripts.
-  - id: detect-repository-root
+  - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
-  - id: restore-project
-    title: ♻️ Restore dependencies
+  - id: restore
+    title: ♻️ Restore solution
     run:
-      executable: bash
-      arguments:
-        - .scripts/project.sh
-        - restore
-      workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
+      executable: dotnet
+      arguments: [restore, Cameek.W3CssJs.Mermaid.slnx]
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"

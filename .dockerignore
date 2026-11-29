@@ -1,0 +1,13 @@
+.git
+.github
+.idea
+.vs
+.vscode
+.run67
+.scripts
+artifacts
+**/bin
+**/obj
+**/*.user
+**/*.nupkg
+**/*.snupkg

@@ -17,8 +17,7 @@ inputs:
     minimum: 1
 
 steps:
-  # Resolve the checkout before using repository-relative scripts.
-  - id: detect-repository-root
+  - id: repo
     title: 📍 Locate repository
     run:
       executable: git
@@ -27,34 +26,20 @@ steps:
   - id: show-status
     title: 🌿 Show repository status
     run:
-      executable: bash
-      arguments:
-        - .scripts/project.sh
-        - status
-      workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
-
-  - id: show-snapshot-plan
-    title: 👀 Review snapshot
-    message:
-      text: |
-        Repository:
-        ${{ trim(steps.detect-repository-root.outputs.stdout) }}
-
-        Create an archive of committed HEAD, a patch containing the latest
-        ${{ inputs.commitCount }} commits, and SHA-256 checksums under artifacts/snapshots.
-        Existing snapshots are retained. Uncommitted and untracked files are excluded.
+      executable: git
+      arguments: [status, --short, --branch]
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"
 
   - id: confirm-snapshot
     title: ✅ Confirm snapshot
     confirm:
-      message: Create a new committed-source archive, recent-commit patch and checksums?
+      message: |
+        Archive committed HEAD and the last ${{ inputs.commitCount }} commits with SHA-256 checksums
+        under ${{ trim(steps.repo.outputs.stdout) }}/artifacts/snapshots?
 
   - id: create-snapshot
     title: 📸 Create Git snapshot
     run:
       executable: bash
-      arguments:
-        - .scripts/project.sh
-        - snapshot
-        - "${{ inputs.commitCount }}"
-      workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
+      arguments: [.scripts/create-git-snapshot.sh, "${{ inputs.commitCount }}"]
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"

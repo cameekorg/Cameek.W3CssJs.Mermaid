@@ -1,0 +1,26 @@
+apiVersion: run67/v1
+kind: Flow
+
+metadata:
+  name: run-webassembly
+  namespace: samples.dotnet
+  title: ▶️ Run WebAssembly
+  description: Start the WebAssembly Mermaid sample.
+  tags: [dotnet, samples, webassembly]
+
+target: local
+
+steps:
+  - id: repo
+    title: 📍 Locate repository
+    run:
+      executable: git
+      arguments: [rev-parse, --show-toplevel]
+
+  - id: run-webassembly
+    title: ▶️ Run WebAssembly
+    run:
+      interaction: terminal
+      executable: dotnet
+      arguments: [run, --configuration, Release]
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}/samples/Cameek.W3CssJs.Mermaid.Samples.WebAssembly"

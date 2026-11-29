@@ -17,17 +17,19 @@ fixture() {
   expected="$fixture_root/case $count/expected calls"
   output="$fixture_root/case $count/output.log"
   mkdir -p "$fixture_repo/.scripts" "$fixture_repo/Library With Spaces" "$outside" "$fake_bin"
-  cp "$script_dir/project.sh" "$fixture_repo/.scripts/"
+  cp "$script_dir/project.sh" "$script_dir/create-git-snapshot.sh" "$fixture_repo/.scripts/"
   cat > "$fixture_repo/.scripts/release.conf" <<'CONF'
 VERSION_FILE='Library With Spaces/Core.csproj'
-BUILD_TARGET='Solution With Spaces.sln'
+BUILD_TARGET='Solution With Spaces.slnx'
 TEST_TARGET='Tests With Spaces.csproj'
 PACK_PROJECTS=('Library With Spaces/Core.csproj' 'Library With Spaces/Images.csproj')
 PACK_SCRIPT=''
-RUN_PROJECT='Demo With Spaces.csproj'
+RUN_WEBSERVER_PROJECT='Demo With Spaces.csproj'
+RUN_WEBASSEMBLY_PROJECT='Wasm With Spaces.csproj'
+RUN_PROJECT="$RUN_WEBSERVER_PROJECT"
 CONF
   printf '%s\n' '<Project><PropertyGroup><Version>1.2.3</Version></PropertyGroup></Project>' > "$fixture_repo/Library With Spaces/Core.csproj"
-  touch "$fixture_repo/Solution With Spaces.sln" "$fixture_repo/Tests With Spaces.csproj" "$fixture_repo/Library With Spaces/Images.csproj" "$fixture_repo/Demo With Spaces.csproj"
+  touch "$fixture_repo/Solution With Spaces.slnx" "$fixture_repo/Tests With Spaces.csproj" "$fixture_repo/Library With Spaces/Images.csproj" "$fixture_repo/Demo With Spaces.csproj" "$fixture_repo/Wasm With Spaces.csproj"
   printf 'artifacts/\nignored.log\n' > "$fixture_repo/.gitignore"
   printf 'committed source\n' > "$fixture_repo/tracked.txt"
   cat > "$fake_bin/dotnet" <<'FAKE'
@@ -72,11 +74,11 @@ passed() { printf 'ok %s - %s\n' "$count" "$*"; }
 
 fixture
 run restore
-expect_call restore 'Solution With Spaces.sln'
+expect_call restore 'Solution With Spaces.slnx'
 run build
-expect_call build 'Solution With Spaces.sln' --configuration Release
+expect_call build 'Solution With Spaces.slnx' --configuration Release
 CONFIGURATION=Debug run build
-expect_call build 'Solution With Spaces.sln' --configuration Debug
+expect_call build 'Solution With Spaces.slnx' --configuration Debug
 assert_calls
 passed 'restore/build resolve the configured checkout from another directory and preserve spaces/configuration'
 
@@ -117,21 +119,31 @@ passed 'configured repository pack adapter is delegated once instead of packing 
 fixture
 run run
 expect_call run --project 'Demo With Spaces.csproj' --configuration Release
+run run webserver
+expect_call run --project 'Demo With Spaces.csproj' --configuration Release
+run run webassembly
+expect_call run --project 'Wasm With Spaces.csproj' --configuration Release
+run watch webserver
+expect_call watch --project 'Demo With Spaces.csproj' run --configuration Debug
+CONFIGURATION=Custom run watch webassembly
+expect_call watch --project 'Wasm With Spaces.csproj' run --configuration Custom
+run watch
+expect_call watch --project 'Demo With Spaces.csproj' run --configuration Debug
 assert_calls
 printf "\nRUN_PROJECT=''\n" >> "$fixture_repo/.scripts/release.conf"
 reset_calls
 fails run
 assert_calls
 grep -q 'no runnable demo host' "$output"
-passed 'run uses the configured demo while libraries without a runnable host fail clearly'
+passed 'run and watch select either host, honor build configuration, and default to the configured demo'
 
 fixture
 mkdir -p "$fixture_repo/artifacts/snapshots/older"
 printf 'keep archive\n' > "$fixture_repo/artifacts/snapshots/older/archive.txt"
 printf 'keep source\n' > "$fixture_repo/untracked source.txt"
 CONFIGURATION=Custom run clean
-expect_call clean 'Solution With Spaces.sln' --configuration Debug
-expect_call clean 'Solution With Spaces.sln' --configuration Release
+expect_call clean 'Solution With Spaces.slnx' --configuration Debug
+expect_call clean 'Solution With Spaces.slnx' --configuration Release
 assert_calls
 assert_equal "$(cat "$fixture_repo/artifacts/snapshots/older/archive.txt")" 'keep archive'
 assert_equal "$(cat "$fixture_repo/untracked source.txt")" 'keep source'
@@ -139,7 +151,7 @@ passed 'clean targets Debug and Release only and never deletes snapshots or sour
 
 fixture
 before="$(git -C "$fixture_repo" status --porcelain --untracked-files=all)"
-for action in restore build test pack clean status run snapshot; do run --dry-run "$action"; done
+for action in restore build test pack clean status run watch snapshot; do run --dry-run "$action"; done
 assert_calls
 [[ ! -s "$release_calls" && ! -s "$project_calls" && ! -e "$fixture_repo/artifacts" ]]
 assert_equal "$(git -C "$fixture_repo" status --porcelain --untracked-files=all)" "$before"
@@ -147,13 +159,15 @@ passed 'all dry-run actions avoid writes, subprocess work and snapshot creation'
 
 fixture
 for action in restore build clean; do
-  printf "\nBUILD_TARGET='missing target.sln'\n" >> "$fixture_repo/.scripts/release.conf"
+  printf "\nBUILD_TARGET='missing target.slnx'\n" >> "$fixture_repo/.scripts/release.conf"
   fails "$action"
   assert_calls
   grep -q 'Configured project file does not exist' "$output"
 done
 printf "\nRUN_PROJECT='missing demo.csproj'\n" >> "$fixture_repo/.scripts/release.conf"
 fails run
+printf "\nRUN_WEBASSEMBLY_PROJECT='missing wasm.csproj'\n" >> "$fixture_repo/.scripts/release.conf"
+fails watch webassembly
 assert_calls
 printf "\nTEST_TARGET='missing tests.csproj'\n" >> "$fixture_repo/.scripts/release.conf"
 fails test
@@ -174,7 +188,7 @@ printf "\nPACK_PROJECTS=()\n" >> "$fixture_repo/.scripts/release.conf"
 fails pack
 assert_calls
 grep -q 'No package projects' "$output"
-for command in 'unknown' 'build extra' 'restore extra' 'test extra' 'pack extra' 'clean extra' 'run extra' 'status extra' 'snapshot 1 extra'; do
+for command in 'unknown' 'build extra' 'restore extra' 'test extra' 'pack extra' 'clean extra' 'run extra' 'watch extra' 'watch webserver extra' 'run webassembly extra' 'status extra' 'snapshot 1 extra'; do
   read -r -a arguments <<< "$command"
   fails "${arguments[@]}"
   assert_calls

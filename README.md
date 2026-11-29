@@ -9,14 +9,42 @@ It is intended to be referenced from other Blazor or Razor ASP.NET Core projects
 
 This library supports both Blazor WebAssembly and Blazor Server applications.
 
-The package now bundles **Mermaid 11.17.2**, the current stable release in the
-Mermaid 11 series. It retains the existing browser and ESM URLs and includes
+The package now bundles **Mermaid 11.17.2**. It retains the existing browser and ESM URLs and includes
 their complete local module dependencies. No CDN access is needed at runtime.
 
 The additional `mermaid.core.mjs` file is upstream's unbundled entrypoint for
 bundler users. It requires Mermaid's upstream npm dependencies and is not a
 standalone browser script. Use the two `PathsMermaid` entrypoints below for
 packaged offline browser rendering.
+
+## Run the samples
+
+Open [Cameek.W3CssJs.Mermaid.slnx](Cameek.W3CssJs.Mermaid.slnx) with the .NET 10 SDK.
+The [.NET 8 library](Cameek.W3CssJs.Mermaid/) provides the package assets. Both hosts use the
+[same Razor sample pages](samples/Cameek.W3CssJs.Mermaid.Samples/Pages/). Render a release flowchart, a request sequence, and a ticket state diagram.
+
+| Host | Project directory | Local address |
+| --- | --- | --- |
+| Interactive Blazor Server | [WebServer](samples/Cameek.W3CssJs.Mermaid.Samples.WebServer/) | `http://localhost:5092` |
+| Standalone WebAssembly PWA | [WebAssembly](samples/Cameek.W3CssJs.Mermaid.Samples.WebAssembly/) | `http://localhost:5093` |
+
+In either host directory run `dotnet run --configuration Release`, or `dotnet watch`
+for Hot Reload. Run67’s **Run** and **Run & Watch** favorites run the same commands.
+[Run67 project actions](.run67/README.md)
+
+To try the PWA offline, publish from the repository root:
+
+```sh
+dotnet publish samples/Cameek.W3CssJs.Mermaid.Samples.WebAssembly -c Release -o artifacts/wasm
+```
+
+Serve `artifacts/wasm/wwwroot/` on localhost or HTTPS with an `index.html` fallback.
+Visit once online, wait for service worker activation, then disconnect and reload a
+sample page. The [WebAssembly Dockerfile](samples/Cameek.W3CssJs.Mermaid.Samples.WebAssembly/Dockerfile)
+includes this routing setup. Build either host’s Dockerfile with the repository root as its context.
+
+To pack the library with its .NET 8 SDK, run `bash .scripts/pack-library.sh`
+from the repository root. Packages are written to `artifacts/nuget/`.
 
 ### Refreshing the bundled files
 
@@ -49,13 +77,13 @@ JavaScript. Old hashed chunks are removed after the new distribution is verified
 Install from NuGet:
 
 ```bash
-dotnet add package Cameek.W3CssJs.Mermaid --version 11.17.2
+dotnet add package Cameek.W3CssJs.Mermaid --version 11.18.0
 ```
 
 Or add directly to your `.csproj`:
 
 ```xml
-<PackageReference Include="Cameek.W3CssJs.Mermaid" Version="11.17.2" />
+<PackageReference Include="Cameek.W3CssJs.Mermaid" Version="11.18.0" />
 ```
 
 ---
@@ -80,7 +108,7 @@ If you are working in an ESM-compatible setup:
 
 ```html
 <script type="module">
-  import mermaid from '_content/Cameek.W3CssJs.Mermaid/js/mermaid.esm.min.mjs';
+  import mermaid from './_content/Cameek.W3CssJs.Mermaid/js/mermaid.esm.min.mjs';
   mermaid.initialize({ startOnLoad: true });
 </script>
 ```

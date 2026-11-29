@@ -1,0 +1,26 @@
+@page "/state"
+
+<PageTitle>Ticket lifecycle · Mermaid samples</PageTitle>
+<h1>Ticket lifecycle</h1>
+<p>Model a support ticket with named states and transitions. Choose a resolution policy to see where a resolved ticket can go next.</p>
+
+<label for="ticket-policy">Resolution policy</label>
+<select disabled="@(!RendererInfo.IsInteractive)" id="ticket-policy" @bind="policy">
+    <option value="reopen">Allow reopening</option>
+    <option value="close">Close after resolution</option>
+</select>
+
+<DiagramPreview Source="@Diagram" Caption="Support ticket states" />
+
+@code {
+    private string policy = "reopen";
+
+    private string Diagram => """
+        stateDiagram-v2
+            [*] --> Open
+            Open --> Assigned: Assign an owner
+            Assigned --> Resolved: Apply a fix
+            Resolved --> Closed: Confirm resolution
+            Closed --> [*]
+        """ + (policy == "reopen" ? "\n    Resolved --> Assigned: Reopen" : string.Empty);
+}

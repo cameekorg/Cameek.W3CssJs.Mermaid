@@ -11,7 +11,6 @@ tabs:
     type: favorites
     label: "🔖 Cameek.W3CssJs.Mermaid Project"
     rows:
-      # The repository adapter selects this project's solution and packages.
       - items:
           - label: "♻️ Restore"
             flow: ./flows/dotnet/restore.run67.yaml
@@ -28,6 +27,21 @@ tabs:
           - label: "🧹 Cleanup"
             flow: ./flows/dotnet/cleanup.run67.yaml
             color: darkRed
+
+      - items:
+          - label: "▶️ Run WebServer"
+            flow: ./flows/dotnet/run-webserver.run67.yaml
+            color: darkGreen
+          - label: "🔄 Run & Watch WebServer"
+            flow: ./flows/dotnet/watch-webserver.run67.yaml
+            color: darkBlue
+      - items:
+          - label: "▶️ Run WebAssembly"
+            flow: ./flows/dotnet/run-webassembly.run67.yaml
+            color: darkGreen
+          - label: "🔄 Run & Watch WebAssembly"
+            flow: ./flows/dotnet/watch-webassembly.run67.yaml
+            color: darkBlue
 
       - items:
           - label: "🌿 Git Status"
@@ -53,7 +67,10 @@ tabs:
     type: text
     label: "❔ Project Help"
     text: |-
-      Restore / Build / Test use this repository's configured project or solution.
+      Restore and Build use the root solution. Test runs the script regression suites.
+      Run starts the selected Mermaid sample. Run & Watch enables Hot Reload.
+      WebServer listens on http://localhost:5092 and WebAssembly on http://localhost:5093.
+      Press Ctrl+C in the terminal to stop the sample.
       Package creates local NuGet packages; it does not publish them.
       Cleanup confirms before cleaning generated Debug and Release output.
       Git Status shows the current branch, version and working-tree changes.
@@ -62,7 +79,7 @@ tabs:
       Increase Version changes only the package-version file.
       Tag Current Version pushes the current committed version tag.
       Increase & Release bumps patch/minor/major, commits, pushes and tags.
-      A version tag starts the GitHub NuGet publishing workflow.
+      A matching version tag publishes the library to NuGet.
 
       Start Run67 from inside this checkout. All actions retain normal project
       trust, Plan Review and approval. Mutation flows also ask for confirmation.

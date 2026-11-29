@@ -5,24 +5,28 @@ metadata:
   name: test
   namespace: maintenance.dotnet
   title: 🧪 Test
-  description: Run the configured Release tests, or explain when no test project exists.
+  description: Run the release and project command regression suites.
   tags: [dotnet, development, test]
 
 target: local
 
 steps:
-  # Resolve the checkout before using repository-relative scripts.
-  - id: detect-repository-root
+  - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
-  - id: test-project
-    title: 🧪 Test
+  - id: release-tests
+    title: 🧪 Test release scripts
     run:
       executable: bash
-      arguments:
-        - .scripts/project.sh
-        - test
-      workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
+      arguments: [.scripts/test-release-scripts.sh]
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"
+
+  - id: project-tests
+    title: 🧪 Test project commands
+    run:
+      executable: bash
+      arguments: [.scripts/test-project-scripts.sh]
+      workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"
