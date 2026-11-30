@@ -79,7 +79,7 @@ tabs:
       Increase Version changes only the package-version file.
       Tag Current Version pushes the current committed version tag.
       Increase & Release bumps patch/minor/major, commits, pushes and tags.
-      A matching version tag publishes the library to NuGet.
+      A matching version tag publishes the library to NuGet and both test images to private GHCR packages.
 
       Start Run67 from inside this checkout. All actions retain normal project
       trust, Plan Review and approval. Mutation flows also ask for confirmation.

@@ -1,0 +1,93 @@
+name: 🐳 Publish private Mermaid test images
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions: {}
+
+concurrency:
+  group: publish-mermaid-test-images
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: 📦 Publish ${{ matrix.mode }}
+    if: github.repository == 'cameekorg/Cameek.W3CssJs.Mermaid'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: webserver
+            project: Cameek.W3CssJs.Mermaid.Samples.WebServer
+            package: cameek-w3cssjs-mermaid-webserver-test
+          - mode: webassembly
+            project: Cameek.W3CssJs.Mermaid.Samples.WebAssembly
+            package: cameek-w3cssjs-mermaid-webassembly-test
+    env:
+      IMAGE: ghcr.io/cameekorg/${{ matrix.package }}
+      DOCKERFILE: samples/${{ matrix.project }}/Dockerfile
+
+    steps:
+      - name: 📥 Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 🏷️ Validate the release version
+        shell: bash
+        run: |
+          version=$(bash .scripts/read-version.sh)
+          if [[ $GITHUB_EVENT_NAME == workflow_dispatch && $GITHUB_REF != refs/heads/main ]]; then
+            echo 'Run the manual release from main.' >&2
+            exit 1
+          elif [[ $GITHUB_EVENT_NAME == push && $GITHUB_REF != "refs/tags/v$version" ]]; then
+            echo "Expected a release tag matching v$version." >&2
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: 🧰 Create the multi-platform builder
+        run: docker buildx create --driver docker-container --use --bootstrap
+
+      - name: 🔨 Build the Linux test image
+        run: >-
+          docker buildx build --load --platform linux/amd64
+          --file "$DOCKERFILE" --tag "$IMAGE:smoke" .
+
+      - name: 🧪 Check the running app and Mermaid assets
+        run: bash .scripts/smoke-test-image.sh "${{ matrix.mode }}" "$IMAGE:smoke"
+
+      - name: 🔑 Sign in to GitHub Container Registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+
+      - name: 🔒 Verify private package visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .scripts/check-private-test-image.sh "${{ matrix.package }}"
+
+      - name: 📤 Publish x64 and Arm64 images
+        run: >-
+          docker buildx build --push --platform linux/amd64,linux/arm64
+          --file "$DOCKERFILE"
+          --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          --label "org.opencontainers.image.revision=$GITHUB_SHA"
+          --label "org.opencontainers.image.version=$VERSION"
+          --tag "$IMAGE:$VERSION" --tag "$IMAGE:sha-$GITHUB_SHA" .
+
+      - name: ✅ Confirm private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          visibility=$(gh api "orgs/cameekorg/packages/container/${{ matrix.package }}" --jq .visibility)
+          [[ $visibility == private ]]
+          echo "\`$IMAGE:$VERSION\` · \`$IMAGE:sha-$GITHUB_SHA\` · private" >> "$GITHUB_STEP_SUMMARY"

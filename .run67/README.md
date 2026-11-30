@@ -33,7 +33,7 @@ Each sample favorite opens a terminal in the selected host directory. **Run**
 executes `dotnet run --configuration Release`. **Run & Watch** executes
 `dotnet watch` with the SDK’s default Debug configuration. Press Ctrl+C to stop the host.
 
-A matching version tag starts the NuGet publishing workflow.
+A matching version tag starts the NuGet and private image workflows. For an image-only release, run **Publish private Mermaid test images** on `main` from GitHub Actions.
 
 The three version entrypoints are `.scripts/increase-version.sh`,
 `.scripts/tag-latest-version.sh` and `.scripts/increase-and-tag-version.sh`.
