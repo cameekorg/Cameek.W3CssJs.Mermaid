@@ -38,6 +38,7 @@ jobs:
       - name: 📥 Check out source
         uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: 🏷️ Validate the release version
@@ -83,6 +84,15 @@ jobs:
           --label "org.opencontainers.image.revision=$GITHUB_SHA"
           --label "org.opencontainers.image.version=$VERSION"
           --tag "$IMAGE:$VERSION" --tag "$IMAGE:sha-$GITHUB_SHA" .
+
+      - name: 🏷️ Tag the newest stable release as latest
+        shell: bash
+        run: |
+          newest=$(git tag --sort=version:refname | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/ { tag = $0 } END { print tag }')
+          if [[ $newest == "v$VERSION" ]] && [[ $(git rev-parse "$newest^{commit}") == "$GITHUB_SHA" ]]; then
+            docker buildx imagetools create --tag "$IMAGE:latest" "$IMAGE:sha-$GITHUB_SHA"
+            printf 'Published `%s:latest` for `%s`.\n' "$IMAGE" "$newest" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: ✅ Confirm private release
         env:

@@ -56,7 +56,7 @@ from the repository root. Packages are written to `artifacts/nuget/`.
 Run **Publish private Mermaid test images** from `main` in GitHub Actions for an image-only release.
 Pushing a `vMAJOR.MINOR.PATCH` tag matching the wrapper version triggers both the image and NuGet workflows.
 The image workflow tests each host on Linux x64, then publishes x64 and Arm64 images tagged with the
-wrapper version and `sha-<full Git commit>`. Both hosts listen on port `8080`.
+wrapper version and `sha-<full Git commit>`. For the newest stable Git tag, `:latest` points to the same image as the version tag. Both hosts listen on port `8080`.
 Sign in to GHCR with package read access to pull them. [Image workflow](.github/workflows/publish-test-images.yml)
 
 ### Refreshing the bundled files
@@ -90,13 +90,13 @@ JavaScript. Old hashed chunks are removed after the new distribution is verified
 Install from NuGet:
 
 ```bash
-dotnet add package Cameek.W3CssJs.Mermaid --version 11.18.1
+dotnet add package Cameek.W3CssJs.Mermaid --version 11.18.2
 ```
 
 Or add directly to your `.csproj`:
 
 ```xml
-<PackageReference Include="Cameek.W3CssJs.Mermaid" Version="11.18.1" />
+<PackageReference Include="Cameek.W3CssJs.Mermaid" Version="11.18.2" />
 ```
 
 ---
