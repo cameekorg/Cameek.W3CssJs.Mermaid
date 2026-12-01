@@ -10,13 +10,16 @@ metadata:
 
 target: local
 
-steps:
+beforeSteps:
+  # Find the checkout so the action also works from a sample or project subdirectory.
   - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Build the library and sample hosts together in Release.
   - id: build
     title: 🔨 Build solution
     run:

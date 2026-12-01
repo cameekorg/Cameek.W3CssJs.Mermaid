@@ -10,13 +10,16 @@ metadata:
 
 target: local
 
-steps:
+beforeSteps:
+  # Find the checkout so the action also works from a sample or project subdirectory.
   - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Use short status to include the branch name and local file changes.
   - id: show-status
     title: 🌿 Show repository status
     run:
@@ -24,6 +27,7 @@ steps:
       arguments: [status, --short, --branch]
       workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"
 
+  # Read the canonical package version using the release checks.
   - id: show-version
     title: 🏷️ Read package version
     run:

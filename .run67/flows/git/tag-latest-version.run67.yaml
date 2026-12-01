@@ -10,13 +10,16 @@ metadata:
 
 target: local
 
-steps:
+beforeSteps:
+  # Find the checkout so the action also works from a sample or project subdirectory.
   - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Check which version tag would be created for the current commit.
   - id: preview-tag
     title: 👀 Preview current-version tag
     run:
@@ -26,6 +29,7 @@ steps:
         - --dry-run
       workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"
 
+  # Ask before publishing the version tag to the remote.
   - id: confirm-tag
     title: ✅ Confirm tag
     confirm:
@@ -34,6 +38,7 @@ steps:
 
         Create and push this tag to start publication?
 
+  # Create the checked version tag and push it to start publication.
   - id: tag-version
     title: 🏷️ Tag current version
     run:

@@ -10,18 +10,22 @@ metadata:
 
 target: local
 
-steps:
+beforeSteps:
+  # Find the checkout so the action also works from a sample or project subdirectory.
   - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Ask before removing build output from either configuration.
   - id: confirm-cleanup
     title: ✅ Confirm cleanup
     confirm:
       message: "Clean the Debug and Release build outputs in ${{ trim(steps.repo.outputs.stdout) }}?"
 
+  # Use MSBuild to clean the Debug output of every project in the solution.
   - id: clean-debug
     title: 🧹 Clean Debug
     run:
@@ -29,6 +33,7 @@ steps:
       arguments: [clean, Cameek.W3CssJs.Mermaid.slnx, --configuration, Debug]
       workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"
 
+  # Clean the Release output independently of the Debug configuration.
   - id: clean-release
     title: 🧹 Clean Release
     run:

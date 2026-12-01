@@ -10,13 +10,16 @@ metadata:
 
 target: local
 
-steps:
+beforeSteps:
+  # Find the checkout so the action also works from a sample or project subdirectory.
   - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Watch the WebAssembly project and apply supported edits with Hot Reload.
   - id: watch-webassembly
     title: 🔄 Run & Watch WebAssembly
     run:

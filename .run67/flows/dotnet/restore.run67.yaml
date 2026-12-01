@@ -10,13 +10,16 @@ metadata:
 
 target: local
 
-steps:
+beforeSteps:
+  # Find the checkout so the action also works from a sample or project subdirectory.
   - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Restore NuGet dependencies for all projects in the solution.
   - id: restore
     title: ♻️ Restore solution
     run:

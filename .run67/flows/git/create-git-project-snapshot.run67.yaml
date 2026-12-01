@@ -16,13 +16,16 @@ inputs:
     default: 1
     minimum: 1
 
-steps:
+beforeSteps:
+  # Find the checkout so the action also works from a sample or project subdirectory.
   - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Show the branch and working-tree changes before the next action.
   - id: show-status
     title: 🌿 Show repository status
     run:
@@ -30,6 +33,7 @@ steps:
       arguments: [status, --short, --branch]
       workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"
 
+  # Confirm the archive destination and the number of commits to include.
   - id: confirm-snapshot
     title: ✅ Confirm snapshot
     confirm:
@@ -37,6 +41,7 @@ steps:
         Archive committed HEAD and the last ${{ inputs.commitCount }} commits with SHA-256 checksums
         under ${{ trim(steps.repo.outputs.stdout) }}/artifacts/snapshots?
 
+  # Archive committed HEAD and recent patches, then checksum both files.
   - id: create-snapshot
     title: 📸 Create Git snapshot
     run:

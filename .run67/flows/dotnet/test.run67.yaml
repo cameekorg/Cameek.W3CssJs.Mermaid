@@ -10,13 +10,16 @@ metadata:
 
 target: local
 
-steps:
+beforeSteps:
+  # Find the checkout so the action also works from a sample or project subdirectory.
   - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Exercise version bumps and tagging in the release test fixtures.
   - id: release-tests
     title: 🧪 Test release scripts
     run:
@@ -24,6 +27,7 @@ steps:
       arguments: [.scripts/test-release-scripts.sh]
       workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"
 
+  # Check project command arguments, output paths and snapshot behavior in temporary checkouts.
   - id: project-tests
     title: 🧪 Test project commands
     run:

@@ -10,16 +10,25 @@ metadata:
 
 target: local
 
-steps:
+beforeSteps:
+  # Find the checkout so the action also works from a sample or project subdirectory.
   - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Run from the library directory so its global.json selects the packaging SDK.
   - id: pack
     title: 📦 Pack Razor library
     run:
       executable: dotnet
-      arguments: [pack, --configuration, Release, "-p:GeneratePackageOnBuild=false", --output, ../artifacts/nuget]
+      arguments:
+        - pack
+        - --configuration
+        - Release
+        - "-p:GeneratePackageOnBuild=false"
+        - --output
+        - ../artifacts/nuget
       workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}/Cameek.W3CssJs.Mermaid"

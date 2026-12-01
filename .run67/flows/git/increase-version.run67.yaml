@@ -16,13 +16,16 @@ inputs:
     default: patch
     allowedValues: [patch, minor, major]
 
-steps:
+beforeSteps:
+  # Find the checkout so the action also works from a sample or project subdirectory.
   - id: repo
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Calculate the proposed package version with the release script’s dry run.
   - id: preview-version
     title: 👀 Preview version change
     run:
@@ -33,6 +36,7 @@ steps:
         - --dry-run
       workingDirectory: "${{ trim(steps.repo.outputs.stdout) }}"
 
+  # Confirm the proposed change before writing the version file.
   - id: confirm-release
     title: ✅ Confirm version change
     confirm:
@@ -41,6 +45,7 @@ steps:
 
         Apply this change to the package version file?
 
+  # Write the selected bump to the version file for review.
   - id: increase-version
     title: 🏷️ Increase version
     run:
