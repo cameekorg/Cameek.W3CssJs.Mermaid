@@ -2,15 +2,14 @@
 
     <PropertyGroup>
         <!-- Compiler Settings -->
-        <TargetFramework>net8.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <RazorLangVersion>8.0</RazorLangVersion>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 
         <!-- NuGet Metadata -->
         <PackageId>Cameek.W3CssJs.Mermaid</PackageId>
-        <Version>11.18.2</Version>
+        <Version>11.18.3</Version>
         <Authors>Cameek</Authors>
         <Company>Cameek</Company>
         <Description>Static Razor Class Library with Mermaid assets for diagrams in Blazor WebAssembly and Blazor Server apps.</Description>
@@ -32,7 +31,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="8.0.0"/>
+        <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.15"/>
     </ItemGroup>
     
 </Project>

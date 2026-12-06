@@ -5,7 +5,7 @@ metadata:
   name: package
   namespace: maintenance.dotnet
   title: 📦 Package
-  description: Pack the Razor library into artifacts/nuget using its .NET 8 SDK.
+  description: Pack the Razor library into artifacts/nuget using its .NET 10 SDK.
   tags: [dotnet, development, package]
 
 target: local

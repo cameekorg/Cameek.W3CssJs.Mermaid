@@ -2,7 +2,7 @@
 # Cameek.W3CssJs.Mermaid
 
 ![NuGet](https://img.shields.io/nuget/v/Cameek.W3CssJs.Mermaid?label=NuGet&logo=nuget)  
-![.NET](https://img.shields.io/badge/.NET-8.0-blue?logo=dotnet)
+![.NET](https://img.shields.io/badge/.NET-10.0-blue?logo=dotnet)
 
 **Cameek.W3CssJs.Mermaid** is a Razor Class Library (RCL) that contains static assets (JavaScript) for [MermaidJS](https://mermaid-js.github.io/mermaid/).  
 It is intended to be referenced from other Blazor or Razor ASP.NET Core projects to enable easy rendering of diagrams and flowcharts from simple text definitions.
@@ -20,7 +20,7 @@ packaged offline browser rendering.
 ## Run the samples
 
 Open [Cameek.W3CssJs.Mermaid.slnx](Cameek.W3CssJs.Mermaid.slnx) with the .NET 10 SDK.
-The [.NET 8 library](Cameek.W3CssJs.Mermaid/) provides the package assets. Both hosts use the
+The [.NET 10 library](Cameek.W3CssJs.Mermaid/) provides the package assets. Both hosts use the
 [same Razor sample pages](samples/Cameek.W3CssJs.Mermaid.Samples/Pages/). Render a release flowchart, a request sequence, and a ticket state diagram.
 
 | Host | Project directory | Local address |
@@ -43,7 +43,7 @@ Visit once online, wait for service worker activation, then disconnect and reloa
 sample page. The [WebAssembly Dockerfile](samples/Cameek.W3CssJs.Mermaid.Samples.WebAssembly/Dockerfile)
 includes this routing setup. Build either host’s Dockerfile with the repository root as its context.
 
-To pack the library with its .NET 8 SDK, run `bash .scripts/pack-library.sh`
+To pack the library with its .NET 10 SDK, run `bash .scripts/pack-library.sh`
 from the repository root. Packages are written to `artifacts/nuget/`.
 
 ## Private container images
@@ -90,13 +90,13 @@ JavaScript. Old hashed chunks are removed after the new distribution is verified
 Install from NuGet:
 
 ```bash
-dotnet add package Cameek.W3CssJs.Mermaid --version 11.18.2
+dotnet add package Cameek.W3CssJs.Mermaid --version 11.18.3
 ```
 
 Or add directly to your `.csproj`:
 
 ```xml
-<PackageReference Include="Cameek.W3CssJs.Mermaid" Version="11.18.2" />
+<PackageReference Include="Cameek.W3CssJs.Mermaid" Version="11.18.3" />
 ```
 
 ---

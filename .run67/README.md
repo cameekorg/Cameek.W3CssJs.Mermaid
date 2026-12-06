@@ -26,7 +26,7 @@ Choose an action in the project favorites tab. Each flow locates the checkout wi
 | [🚀 Increase & release](flows/git/increase-and-release-version.run67.yaml) | Preview, confirm, bump, commit, push and tag |
 
 Build, restore and clean invoke `dotnet` at the solution root. Package invokes
-`dotnet pack` inside the Razor library to select its .NET 8 SDK and writes to
+`dotnet pack` inside the Razor library to select its .NET 10 SDK and writes to
 `artifacts/nuget/`. Test runs the two regression suites as separate steps.
 
 Each sample favorite opens a terminal in the selected host directory. **Run**
